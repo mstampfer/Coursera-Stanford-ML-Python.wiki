@@ -1,4 +1,4 @@
-#Welcome to the Coursera-Stanford-ML-Python wiki!
+
 
 ##Python and package installation
 ##Basic idle usage
