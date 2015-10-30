@@ -1,13 +1,32 @@
-
+#Welcome to the Coursera Stanford ML Python wiki!
 
 ##Python and package installation
 ##Basic idle usage
 ##Basic Python operations
 ###Basic algebra in python
-###Elementary arithmetic operation
-###Logical operations
-###Python variables
-###Displaying variables
+####Elementary arithmetic operation
+    Python 2.7.10 (default, Aug 22 2015, 20:33:39) 
+    [GCC 4.2.1 Compatible Apple LLVM 7.0.0 (clang-700.0.59.1)] on darwin
+    Type "help", "copyright", "credits" or "license" for more information.
+    >>> 5+6
+    11
+    >>> 3-2
+    1
+    >>> 5*8
+    40
+    >>> 1/2
+    0
+    >>> 1./2
+    0.5
+    >>> 2**6
+    64
+aaa
+```bash
+hello world
+```
+####Logical operations
+####Python variables
+####Displaying variables
 ##Vectors and matrices
 ###Comprehensions
 ###Special matrix functions
