@@ -139,16 +139,164 @@ array([[ 1.,  0.,  0.],
 array([[ 3.,  0.,  0.],
        [ 0.,  3.,  0.],
        [ 0.,  0.,  3.]])
- ```
+```
 ##Moving data around
-###shape of a matrix
-###size of a matrix
+###shape/size of a matrix
+```
+a=np.random.rand(3,2)
+>>> a.shape
+(3, 2)
+>>> a.size
+6
+```
 ###Loading files in python
+```
+data = np.loadtxt('ex1data1.txt', delimiter=',')
+data = scipy.io.loadmat('ex3data1.mat')
+data = scipy.misc.imread('bird_small.png')
+# If imread does not work for you, you can try instead
+data = load ('bird_small.mat')
+```
 ##Manipulating matrices
-###Slicing
+###Indexing and Slicing
+```
+>>> x = np.arange(10)
+>>> x
+array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+>>> x[:]
+array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+>>> x[1:]
+array([1, 2, 3, 4, 5, 6, 7, 8, 9])
+>>> x[:1]
+array([0])
+>>> x[:9]
+array([0, 1, 2, 3, 4, 5, 6, 7, 8])
+>>> x[2]
+2
+>>> x[-2]
+8
+>>> x=x.reshape((2,5))
+>>> x
+array([[0, 1, 2, 3, 4],
+       [5, 6, 7, 8, 9]])
+>>> x[1,3]
+8
+>>> x[0]
+array([0, 1, 2, 3, 4])
+>>> x = np.arange(10)
+>>> x[2:5]
+array([2, 3, 4])
+>>> x
+array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+>>> x[2:5]
+array([2, 3, 4])
+>>> x[1:7:2]
+array([1, 3, 5])
+>>> arr2d = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+>>> arr2d
+array([[1, 2, 3],
+       [4, 5, 6],
+       [7, 8, 9]])
+>>> arr2d[2]
+array([7, 8, 9])
+>>> arr2d[0][1]
+2
+>>> arr2d[0,1]
+2
+```
+###Boolean indexing
+```
+>>> mat = np.array(['The', 'quick', 'brown', 'fox', 'jumped', 'over', 'the', 'lazy', 'dog']).reshape((3,3))
+>>> mat
+array([['The', 'quick', 'brown'],
+       ['fox', 'jumped', 'over'],
+       ['the', 'lazy', 'dog']], 
+      dtype='|S6')
+>>> rand = np.random.randn(3,3)>0
+>>> rand
+array([[ True, False,  True],
+       [False, False,  True],
+       [ True,  True,  True]], dtype=bool)
+>>> mat[rand]
+array(['The', 'brown', 'over', 'the', 'lazy', 'dog'], 
+      dtype='|S6')
+```
 ###Flattening
+```
+>>> arr = np.arange(9).reshape((3,3))
+>>> arr
+array([[0, 1, 2],
+       [3, 4, 5],
+       [6, 7, 8]])
+>>> arr.flatten()
+array([0, 1, 2, 3, 4, 5, 6, 7, 8])
+>>> arr.ravel()
+array([0, 1, 2, 3, 4, 5, 6, 7, 8])
+```
 ###Vector assignments
+```
+>>> arr = np.arange(10)
+>>> arr
+array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+>>> arr[4:8]=10
+>>> arr
+array([ 0,  1,  2,  3, 10, 10, 10, 10,  8,  9])
+>>> slice=arr[4:8]
+>>> slice
+array([10, 10, 10, 10])
+>>> slice[:]=-5
+>>> slice
+array([-5, -5, -5, -5])
+>>> slice[1]=50
+>>> arr
+array([ 0,  1,  2,  3, -5, 50, -5, -5,  8,  9])
+>>> arr_copy=arr.copy()
+>>> arr_copy
+array([ 0,  1,  2,  3, -5, 50, -5, -5,  8,  9])
+>>> arr_copy[4:8]=20
+>>> arr_copy
+array([ 0,  1,  2,  3, 20, 20, 20, 20,  8,  9])
+>>> arr
+array([ 0,  1,  2,  3, -5, 50, -5, -5,  8,  9])
+```
 ###Concatenating
+```
+>>> mat = np.array(['The', 'quick', 'brown', 'fox'])
+>>> mat2 = np.array(['jumped', 'over', 'the', 'lazy'])
+
+>>>  np.hstack((mat,mat2))
+array(['The', 'quick', 'brown', 'fox', 'jumped', 'over', 'the', 'lazy'], 
+      dtype='|S6')
+
+>>>  np.vstack((mat,mat2))
+array([['The', 'quick', 'brown', 'fox'],
+       ['jumped', 'over', 'the', 'lazy']], 
+      dtype='|S6')
+      
+>>>  np.column_stack((mat,mat2))
+array([['The', 'jumped'],
+       ['quick', 'over'],
+       ['brown', 'the'],
+       ['fox', 'lazy']], 
+      dtype='|S6')
+      
+>>> arr = np.arange(12).reshape((3, 4))
+>>> np.concatenate((arr,arr), axis=1)
+array([[ 0,  1,  2,  3,  0,  1,  2,  3],
+       [ 4,  5,  6,  7,  4,  5,  6,  7],
+       [ 8,  9, 10, 11,  8,  9, 10, 11]])
+>>> np.concatenate((arr,arr), axis=0)
+array([[ 0,  1,  2,  3],
+       [ 4,  5,  6,  7],
+       [ 8,  9, 10, 11],
+       [ 0,  1,  2,  3],
+       [ 4,  5,  6,  7],
+       [ 8,  9, 10, 11]])
+>>> arr = np.arange(12)
+>>> np.concatenate((arr,arr), axis=0)
+array([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11,  0,  1,  2,  3,  4,
+        5,  6,  7,  8,  9, 10, 11])
+```
 ####Horizontal concatenation
 ####Vertical concatenation 
 ##Computing on data
