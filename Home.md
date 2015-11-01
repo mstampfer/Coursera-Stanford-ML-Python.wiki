@@ -232,6 +232,8 @@ array([[0, 1, 2],
 array([0, 1, 2, 3, 4, 5, 6, 7, 8])
 >>> arr.ravel()
 array([0, 1, 2, 3, 4, 5, 6, 7, 8])
+arr.flatten(1)
+array([0, 3, 6, 1, 4, 7, 2, 5, 8])
 ```
 ###Vector assignments
 ```
@@ -301,21 +303,96 @@ array([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11,  0,  1,  2,  3,  4,
 ####Vertical concatenation 
 ##Computing on data
 ###Matrix multiplication
-###Element-wise operations
+```
+>>> x=np.array([[1,2,3], [4,5,6], [7,8,9]])
+>>> y=np.array([[1,2,3], [4,5,6], [7,8,9]])
+>>> np.dot(x,y)
+array([[ 30,  36,  42],
+       [ 66,  81,  96],
+       [102, 126, 150]])
+>>> x.dot(y)
+array([[ 30,  36,  42],
+       [ 66,  81,  96],
+       [102, 126, 150]])
 ####Element-wise multiplication
+>>> x*y
+array([[ 1,  4,  9],
+       [16, 25, 36],
+       [49, 64, 81]])
 ####Element-wise squaring
+>>> x**2
+array([[ 1,  4,  9],
+       [16, 25, 36],
+       [49, 64, 81]])
 ####Element-wise reciprical
+>>> 1./x
+array([[ 1.        ,  0.5       ,  0.33333333],
+       [ 0.25      ,  0.2       ,  0.16666667],
+       [ 0.14285714,  0.125     ,  0.11111111]])
 ####Element-wise logarithms/exponents
+>>> np.log(x)
+array([[ 0.        ,  0.69314718,  1.09861229],
+       [ 1.38629436,  1.60943791,  1.79175947],
+       [ 1.94591015,  2.07944154,  2.19722458]])
+>>> np.exp(x)
+array([[  2.71828183e+00,   7.38905610e+00,   2.00855369e+01],
+       [  5.45981500e+01,   1.48413159e+02,   4.03428793e+02],
+       [  1.09663316e+03,   2.98095799e+03,   8.10308393e+03]])
 ####Element-wise addition
+>>> 1+x
+array([[ 2,  3,  4],
+       [ 5,  6,  7],
+       [ 8,  9, 10]])
 ###Transpose of a matrix
 ###Maximum and minimum of matrix values
-###'magic' matrix
-###Logical filtering
+>>> np.max(x)
+9
+>>> np.min(x)
+1
 ###sum and product of all elements
+>>> np.sum(x)
+45
+>>> np.sum(x,axis=0)
+array([12, 15, 18])
+>>> np.sum(x,axis=1)
+array([ 6, 15, 24])
+>>> np.sum(x)
+45
+>>> np.product(x)
+362880
+>>> np.product(x,axis=0)
+array([ 28,  80, 162])
+>>> np.product(x,axis=1)
+array([  6, 120, 504])
+
 ###Identity matrix for selection
+>>> np.identity(3)
+array([[ 1.,  0.,  0.],
+       [ 0.,  1.,  0.],
+       [ 0.,  0.,  1.]])
+ >>> np.eye(3)
+array([[ 1.,  0.,  0.],
+       [ 0.,  1.,  0.],
+       [ 0.,  0.,  1.]])
 ###Inverse and pseudo-inverse of a matrix
+x=2*np.eye(3)
+np.linalg.inv(x)
+array([[ 0.5,  0. ,  0. ],
+       [ 0. ,  0.5,  0. ],
+       [ 0. ,  0. ,  0.5]])
+np.linalg.pinv(x)
+array([[ 0.5,  0. ,  0. ],
+       [ 0. ,  0.5,  0. ],
+       [ 0. ,  0. ,  0.5]])   
+```   
 ##Plotting data
 ###Plotting generated data
+```
+>>> import matplotlib.pyplot as plt
+>>> import numpy as np
+>>> plt.plot(np.arange(10))
+>>> plt.show(block=False)
+```
 ###Line color, labels, title and legend
 ###Saving a graph
 ###Subplots
@@ -323,10 +400,57 @@ array([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11,  0,  1,  2,  3,  4,
 ###Creating/clearing figures
 ##Control statements
 ###For loops
+```
+>>> li = ['a', 'b', 'e']
+>>> for e in li:
+...     print e
+
+>>> d = enumerate(li)
+>>> for k,v in d:
+...     print k,v
+... 
+0 a
+1 b
+2 e
+```
 ###While loops
+```
+>>> n = ''
+>>> while n.strip() != 'hello':
+...     n = raw_input("Please enter 'hello':")
+... 
+Please enter 'hello':lkdsdf
+Please enter 'hello':hello
+>>> 
+```
 ###break statement
+```
+>>> while True:
+...     n = raw_input("Please enter 'hello':")
+...     if n.strip() == 'hello':
+...         break
+... 
+Please enter 'hello':hello
+>>> 
+```
 ###if-elif-else statement
+```
+>>> x = int(raw_input("Please enter an integer: "))
+Please enter an integer: 42
+>>> if x < 0:
+...     x = 0
+...     print 'Negative changed to zero'
+... elif x == 0:
+...     print 'Zero'
+... elif x == 1:
+...     print 'Single'
+... else:
+...     print 'More'
+...
+More
+```
 ##Functions
+
 ###PYTHONPATH environment variable
 ##Vectorization
 ###Vectorized implementation
