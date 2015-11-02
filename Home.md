@@ -3,7 +3,7 @@
 
 ### This tutorial loosely follows the topics covered in the Octave tutorial in week 2 of the course
 
-#### The modules needed to run this tutorial are imported below
+#### wThe modules needed to run this tutorial are imported below
 
 
 ```python
