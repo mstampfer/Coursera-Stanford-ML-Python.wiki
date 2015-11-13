@@ -1,5 +1,17 @@
 # Installing Python and dependencies
 In addition to the Python interpreter, the following modules must be installed:
+* functools
+* json
+* kivy
+* math
+* matplotlib
+* mpl_toolkits
+* numpy
+* pandas
+* pypandoc
+* scipy
+* sklearn
+* urllib2 
 
 ## Windows
 Follow the instructions to download and install the latest Python 2.7 distribution for [Windows](https://www.python.org/downloads/windows/).
