@@ -1,5 +1,6 @@
 # Installing Python and dependencies
 In addition to the Python interpreter, the following modules must be installed:
+* cython
 * functools
 * json
 * kivy
